@@ -1069,6 +1069,106 @@
       .m-feat { position: relative; top: auto; }
       .slot span, .blob, .badge svg.ring, .hero-glow, .tk-track, .im-mouse i { animation: none; }
     }
+
+
+    /* =========================================================================
+       HEADLINE KAPITAL + TOMBOL MENONJOL
+       Semua judul tampil HURUF BESAR lewat CSS (teks asli di HTML tidak diubah).
+       Tombol utama: gradasi biru → cyan, huruf tebal kapital, bayangan biru,
+       panah, dan kilau pelan yang lewat tiap beberapa detik.
+       ========================================================================= */
+
+    /* ---- 1) headline kapital: judul section, kalimat besar, judul kartu ---- */
+    .hero h1, .hero .m-h1, .hero-side p b, .h2, .m-h2, .im-cap h2, .rot p, .statement .big, .closing .big,
+    .card h3, .pcard h3, .tcard h3, .m-feat-t h3, .m-more-h h3, .stat b.word, .m-price,
+    .m-benefits b, .m-more b, .m-steps b, .tk-track span, .menu li a { text-transform: uppercase; }
+    /* huruf besar lebih lebar & tanpa ekor bawah: jarak huruf sedikit dilonggarkan, ukuran disesuaikan */
+    .hero h1 { font-size: clamp(40px, 6vw, 100px); line-height: .96; letter-spacing: -0.025em; }
+    .hero-side p b { font-size: 20px; letter-spacing: -0.005em; }
+    .hero-side { max-width: 600px; }   /* tombol kapital lebih lebar: dua tombol hero tetap sebaris */
+    .h2 { font-size: clamp(32px, 4.6vw, 70px); line-height: 1.02; letter-spacing: -0.025em; }
+    .im-cap h2 { max-width: 20ch; font-size: clamp(30px, 4.4vw, 64px); line-height: 1.02; letter-spacing: -0.025em; }
+    .rot p { font-size: clamp(36px, 6.8vw, 112px); line-height: 1.02; letter-spacing: -0.03em; }
+    .statement .big { font-size: clamp(32px, 5.4vw, 88px); line-height: 1.04; letter-spacing: -0.025em; }
+    .closing .big { line-height: .95; letter-spacing: -0.03em; }
+    .card h3 { font-size: clamp(26px, 3vw, 46px); line-height: 1.04; letter-spacing: -0.02em; }
+    .pcard .p-tx h3 { font-size: clamp(20px, 1.8vw, 27px); letter-spacing: -0.015em; }
+    .tcard h3 { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.16; letter-spacing: -0.01em; }
+    .stat b.word { font-size: clamp(28px, 3vw, 48px); letter-spacing: -0.02em; }
+    .tk-track span { letter-spacing: -0.01em; }
+    .menu li a { letter-spacing: -0.025em; }
+    @media (max-width: 1000px) {
+      .im-cap h2 { font-size: clamp(28px, 6.4vw, 42px); }
+    }
+    @media (max-width: 767px) {
+      .hero .m-h1 { font-size: clamp(22px, 6.6vw, 32px); line-height: 1.12; letter-spacing: -0.01em; word-spacing: .04em; }
+      .hero-side p b { font-size: 16px; }
+      .h2 { font-size: clamp(23px, 6.4vw, 29px); line-height: 1.1; letter-spacing: -0.015em; }
+      .m-h2 { font-size: clamp(21px, 6vw, 27px); line-height: 1.14; letter-spacing: -0.01em; }
+      .im-cap h2 { max-width: 20ch; font-size: clamp(23px, 6.8vw, 30px); line-height: 1.08; letter-spacing: -0.015em; }
+      .closing .big { font-size: clamp(36px, 11vw, 46px); }
+      .tcard h3 { font-size: 17px; line-height: 1.22; letter-spacing: 0; }
+      .stat b.word { font-size: 21px; line-height: 1.1; letter-spacing: -0.01em; }
+      .m-price { font-size: clamp(28px, 8.6vw, 40px); letter-spacing: -0.02em; }
+      .m-feat-t h3 { font-size: 18px; letter-spacing: -0.01em; }
+      .m-more-h h3 { font-size: 17px; letter-spacing: 0; }
+      .m-benefits b, .m-more b, .m-steps b { font-size: 15px; letter-spacing: .01em; }
+      .menu li a { font-size: clamp(28px, 8.4vw, 38px); }
+    }
+
+    /* ---- 2) tombol menonjol ---- */
+    :root { --cta: linear-gradient(115deg, #19b8ee 0%, #0a80f3 38%, #0055e6 70%, #0045c4 100%); }
+    .btn, .btn.caps, .magnet, .hdr .talk { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .045em; }
+    .btn { min-height: 54px; padding: 15px 28px; gap: 10px; font-size: 15.5px; line-height: 1.1; }
+    /* utama: gradasi + bayangan biru + sorotan tipis di tepi atas */
+    .btn.light, .btn.dark, .magnet {
+      position: relative; overflow: hidden; isolation: isolate; color: #fff;
+      background: var(--cta); background-size: 160% 100%; background-position: 0% 50%;
+      box-shadow: 0 18px 36px -16px rgba(0,85,230,.75), 0 4px 10px -6px rgba(0,40,140,.45), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -2px 0 rgba(0,30,110,.25);
+      transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, background-position .45s ease;
+    }
+    .btn.light:hover, .btn.dark:hover, .magnet:hover {
+      color: #fff; background: var(--cta); background-size: 160% 100%; background-position: 100% 50%; transform: translateY(-2px);
+      box-shadow: 0 24px 44px -16px rgba(0,85,230,.85), 0 0 0 4px rgba(61,226,255,.25), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,30,110,.25);
+    }
+    .btn.light:active, .btn.dark:active, .magnet:active { transform: translateY(1px) scale(.985); box-shadow: 0 10px 22px -14px rgba(0,85,230,.9), inset 0 2px 6px rgba(0,30,110,.35); }
+    /* kilau yang lewat pelan, menarik mata ke tombol */
+    .btn.light::before, .btn.dark::before, .magnet::before {
+      content: ""; display: block; position: absolute; top: 0; bottom: 0; left: 0; right: auto; z-index: 1; width: 36%; height: auto; border-radius: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.5), rgba(255,255,255,0));
+      transform: translateX(-170%) skewX(-20deg); transition: none; pointer-events: none;
+      animation: ctaShine 4.4s cubic-bezier(.45,0,.25,1) infinite;
+    }
+    @keyframes ctaShine { 0%, 62% { transform: translateX(-170%) skewX(-20deg); } 86%, 100% { transform: translateX(340%) skewX(-20deg); } }
+    /* panah ikut tampil & bergeser saat disentuh */
+    .btn.light .ar, .btn.dark .ar { display: inline-block; transition: transform .3s ease; }
+    .btn.light:hover .ar, .btn.dark:hover .ar { transform: translateX(4px); }
+    .magnet span::after, .im-cta::after { content: "→"; display: inline-block; margin-left: .55em; transition: transform .3s ease; }
+    .magnet:hover span::after, .im-cta:hover::after { transform: translateX(4px); }
+    /* kedua: garis biru tebal, terisi biru saat disentuh */
+    .btn.line { background: #fff; color: var(--btn-blue); box-shadow: inset 0 0 0 2px var(--btn-blue), 0 12px 26px -18px rgba(11,16,48,.45); transition: transform .25s cubic-bezier(.2,.8,.2,1), background-color .2s ease, color .2s ease, box-shadow .25s ease; }
+    .btn.line:hover { background: var(--btn-blue); color: #fff; transform: translateY(-2px); box-shadow: inset 0 0 0 2px var(--btn-blue), 0 18px 34px -16px rgba(0,85,230,.6); }
+    .btn.line:active { transform: translateY(1px); }
+    /* tombol kecil di header */
+    .hdr .talk { min-height: 40px; padding: 9px 18px; border-radius: 980px; font-size: 13px; letter-spacing: .06em; color: #fff; background: var(--cta); box-shadow: 0 10px 22px -12px rgba(0,85,230,.8), inset 0 1px 0 rgba(255,255,255,.4); transition: transform .2s ease, box-shadow .2s ease; }
+    .hdr .talk:hover { background: var(--cta); transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgba(0,85,230,.9), 0 0 0 3px rgba(61,226,255,.28), inset 0 1px 0 rgba(255,255,255,.45); }
+    /* di kartu penawaran biru: tombol putih, teks biru, bayangan gelap */
+    .m-offer .btn.light { background: #fff; color: var(--btn-blue); box-shadow: 0 18px 34px -14px rgba(0,20,90,.7), inset 0 -2px 0 rgba(0,85,230,.18); }
+    .m-offer .btn.light:hover { background: #fff; color: var(--btn-blue); box-shadow: 0 22px 40px -14px rgba(0,20,90,.8), 0 0 0 4px rgba(255,255,255,.3); }
+    .m-offer .btn.light::before { background: linear-gradient(90deg, rgba(0,85,230,0), rgba(0,85,230,.18), rgba(0,85,230,0)); }
+    /* tombol penutup: paling besar */
+    .magnet { min-height: 68px; padding: 20px 46px; border-radius: 980px; font-size: 18px; letter-spacing: .05em; }
+    .btn:focus-visible, .magnet:focus-visible, .hdr .talk:focus-visible { border-radius: 980px; outline-offset: 4px; }
+    @media (max-width: 767px) {
+      .btn { min-height: 52px; padding: 14px 20px; font-size: 15px; letter-spacing: .04em; }
+      #heroCta { min-height: 56px; }
+      .mbar .btn { min-height: 54px; }
+      .magnet { min-height: 58px; padding: 16px 24px; font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn.light::before, .btn.dark::before, .magnet::before { display: none; animation: none; }
+      .btn.light:hover, .btn.dark:hover, .btn.line:hover, .magnet:hover, .hdr .talk:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
