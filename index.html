@@ -1170,8 +1170,23 @@
       .btn.light:hover, .btn.dark:hover, .btn.line:hover, .magnet:hover, .hdr .talk:hover { transform: none; }
     }
   </style>
+  <!-- Meta Pixel -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1159729993632775');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel -->
 </head>
 <body>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1159729993632775&ev=PageView&noscript=1" alt="" /></noscript>
 
   <!-- ===================== PRELOADER ===================== -->
   <div class="pre" id="pre" aria-hidden="true">
@@ -1198,7 +1213,7 @@
         <a href="#testimoni">Testimoni</a>
         <a href="#tentang">Tentang</a>
       </nav>
-      <a class="talk wa" href="#">Coba Gratis</a>
+      <a class="talk wa" href="#" data-wa="HEADER">Coba Gratis</a>
       <button class="burger" type="button" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span></button>
     </div>
   </header>
@@ -1210,9 +1225,9 @@
       <li><a href="#tentang">Tentang</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ol>
-    <a class="btn light wa menu-cta" href="#">Coba Gratis 14 Hari <span class="ar" aria-hidden="true">→</span></a>
+    <a class="btn light wa menu-cta" href="#" data-wa="MENU">Coba Gratis 14 Hari <span class="ar" aria-hidden="true">→</span></a>
     <div class="menu-foot">
-      <a class="wa" href="#">WhatsApp </a>
+      <a class="wa" href="#" data-wa="MENU-LINK">WhatsApp </a>
       <a href="https://playbook.sentaris.cloud" target="_blank" rel="noopener">playbook.sentaris.cloud</a>
       <span>Jakarta <span data-clock>--:--</span> WIB</span>
     </div>
@@ -1228,7 +1243,7 @@
         <p class="m-kicker"><span class="m-dot" aria-hidden="true"></span>AI CRM untuk tim sales</p>
         <h1 class="m-h1"><span>Nomor 1 AI CRM</span><span><b class="grad">Content + Ads + Sales</b></span><span>dalem 1 dashboard.</span></h1>
         <p class="m-sub">Kelola WhatsApp, pantau performa iklan, dan optimalkan tim sales dengan bantuan AI dalam satu platform.</p>
-        <a class="btn light block caps wa" href="#" id="heroCta" data-cta>Coba Gratis 14 Hari <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn light block caps wa" href="#" data-wa="HERO-HP" id="heroCta" data-cta>Coba Gratis 14 Hari <span class="ar" aria-hidden="true">→</span></a>
         <p class="m-trust"><span>Gratis 14 hari</span><span>Onboarding hari ini</span><span>Berhenti kapan saja</span></p>
       </div>
 
@@ -1247,7 +1262,7 @@
             <div>
               <p><b>Bukan CRM biasa. Bukan spreadsheet.</b></p>
               <div class="hero-cta">
-                <a class="btn light wa" href="#">Coba Gratis 14 Hari <span class="ar" aria-hidden="true">→</span></a>
+                <a class="btn light wa" href="#" data-wa="HERO-PC">Coba Gratis 14 Hari <span class="ar" aria-hidden="true">→</span></a>
                 <a class="btn line" href="https://playbook.sentaris.cloud" target="_blank" rel="noopener">Lihat demo</a>
               </div>
               <div class="hero-chips"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M12 8.5v12M3.5 12.5h17M12 8.5C10 4 6.5 4.5 7 7c.3 1.3 2.6 1.5 5 1.5zM12 8.5c2-4.5 5.5-4 5-1.5-.3 1.3-2.6 1.5-5 1.5z"/></svg>Gratis 14 hari</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Onboarding hari ini</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>Berhenti kapan saja</span></div>
@@ -1277,7 +1292,7 @@
           <div class="im-stat"><span class="im-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z"/></svg></span><b>24/7</b><span class="im-sl">Horus AI</span></div>
           <div class="im-stat"><span class="im-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 4l-5 4-5-3-5 4"/></svg></span><b>5.000+</b><span class="im-sl">Chat iklan / bulan</span></div>
         </div>
-        <a class="btn light im-cta m-only wa" href="#" data-cta>Coba Gratis 14 Hari</a>
+        <a class="btn light im-cta m-only wa" href="#" data-wa="FILM" data-cta>Coba Gratis 14 Hari</a>
         <div id="imScrollOut"><a class="im-scroll" id="imScroll" href="#bantu" data-m="#m-manfaat" aria-label="Scroll ke bawah"><span class="im-mouse" aria-hidden="true"><i></i></span><span class="im-chev" aria-hidden="true"><i></i><i></i></span><span>Scroll ke bawah</span></a></div>
       </div>
     </section>
@@ -1541,7 +1556,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Horus AI &amp; Auto Follow-up</b> langsung aktif</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Room &amp; database sendiri</b>, pendampingan lewat WhatsApp</span></li>
           </ul>
-          <a class="btn light block caps wa" href="#" data-cta>Coba Gratis 14 Hari <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn light block caps wa" href="#" data-wa="PROMO" data-cta>Coba Gratis 14 Hari <span class="ar" aria-hidden="true">→</span></a>
           <p class="m-note">Onboarding dipasang manual oleh tim kami — slot per minggu terbatas.</p>
         </div>
       </div>
@@ -1583,11 +1598,11 @@
           </ol>
           <p class="closing-fine">Chat pertama masuk hari itu juga · Berhenti kapan saja</p>
         </div>
-        <a class="magnet wa" href="#" id="magnet" data-cursor="Chat" data-cta><span>Coba Gratis 14 Hari</span></a>
+        <a class="magnet wa" href="#" data-wa="PENUTUP" id="magnet" data-cursor="Chat" data-cta><span>Coba Gratis 14 Hari</span></a>
       </div>
       <div class="foot">
         <span>© 2026 SENTARIS. All rights reserved.</span>
-        <span class="c"><a class="wa" href="#">WhatsApp</a> · <a href="https://playbook.sentaris.cloud/" target="_blank" rel="noopener">Demo playbook</a></span>
+        <span class="c"><a class="wa" href="#" data-wa="FOOTER">WhatsApp</a> · <a href="https://playbook.sentaris.cloud/" target="_blank" rel="noopener">Demo playbook</a></span>
         <span class="r">Waktu Jakarta: <span data-clock>--:--</span> WIB</span>
       </div>
     </div>
@@ -1595,7 +1610,7 @@
 
   <!-- Mobile CTA bar (thumb zone) -->
   <div class="mbar" id="mbar">
-    <a class="btn light block caps wa" href="#">Coba Gratis 14 Hari <span class="ar" aria-hidden="true">→</span></a>
+    <a class="btn light block caps wa" href="#" data-wa="STICKY">Coba Gratis 14 Hari <span class="ar" aria-hidden="true">→</span></a>
   </div>
 
   <div class="cur" id="cur" aria-hidden="true"></div>
@@ -1620,8 +1635,14 @@
     var desktop = isDesk();
 
     /* ---------- WhatsApp links (edit here) ---------- */
-    var WA = "https://wa.me/6281231333316?text=" + encodeURIComponent("Halo SENTARIS, saya mau Coba Gratis 14 Hari");
-    $$(".wa").forEach(function (a) { a.href = WA; a.target = "_blank"; a.rel = "noopener"; });
+    /* Kode tiap tombol ada di atribut data-wa pada HTML, dan ikut di akhir pesan pembuka: "(Kode: WEB-HERO-HP)" */
+    var WA = "https://wa.me/6287889648627?text=", WA_TEXT = "Halo SENTARIS, saya mau Coba Gratis 14 Hari";
+    $$(".wa").forEach(function (a) {
+      var kode = "WEB-" + (a.dataset.wa || "LAIN");
+      a.href = WA + encodeURIComponent(WA_TEXT + " (Kode: " + kode + ")"); a.target = "_blank"; a.rel = "noopener";
+      /* Meta Pixel: setiap klik tombol/link WhatsApp = event "Contact", dengan kode tombolnya */
+      a.addEventListener("click", function () { if (window.fbq) fbq("track", "Contact", { content_name: kode }); });
+    });
 
     /* ---------- Jakarta clock ---------- */
     var fmt = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false });
