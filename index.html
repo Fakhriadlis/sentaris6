@@ -1635,11 +1635,15 @@
     var desktop = isDesk();
 
     /* ---------- WhatsApp links (edit here) ---------- */
-    /* Kode tiap tombol ada di atribut data-wa pada HTML, dan ikut di akhir pesan pembuka: "(Kode: WEB-HERO-HP)" */
+    /* Tiap tombol (atribut data-wa) punya kode pendek di akhir pesan pembuka, contoh: "... 14 Hari (W1)" */
     var WA = "https://wa.me/6287889648627?text=", WA_TEXT = "Halo SENTARIS, saya mau Coba Gratis 14 Hari";
+    var WA_KODE = {
+      "HERO-HP": "W1", "HERO-PC": "W2", "HEADER": "W3", "STICKY": "W4", "FILM": "W5",
+      "PROMO": "W6", "PENUTUP": "W7", "MENU": "W8", "MENU-LINK": "W9", "FOOTER": "W10"
+    };
     $$(".wa").forEach(function (a) {
       var kode = "WEB-" + (a.dataset.wa || "LAIN");
-      a.href = WA + encodeURIComponent(WA_TEXT + " (Kode: " + kode + ")"); a.target = "_blank"; a.rel = "noopener";
+      a.href = WA + encodeURIComponent(WA_TEXT + " (" + (WA_KODE[a.dataset.wa] || "W0") + ")"); a.target = "_blank"; a.rel = "noopener";
       /* Meta Pixel: setiap klik tombol/link WhatsApp = event "Contact", dengan kode tombolnya */
       a.addEventListener("click", function () { if (window.fbq) fbq("track", "Contact", { content_name: kode }); });
     });
