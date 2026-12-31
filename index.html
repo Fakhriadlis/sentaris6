@@ -1173,7 +1173,7 @@
 
     /* =========================================================================
        ===== BARU ===== 1) TOMBOL CTA HIDUP · 2) VISUAL NYATA (laptop, HP, awan)
-       3) LAUTAN HP · 4) PENUTUP LANGIT · 5) TOMBOL BAHASA EN/ID · 6) NAVBAR OVAL
+       3) LAUTAN HP · 4) PENUTUP LANGIT · 5) TOMBOL BAHASA EN/ID · 6) NAVBAR OVAL · 7) FILM DI HP
        Semua gaya baru ada di blok ini, jadi mudah diubah atau dilepas.
        ========================================================================= */
 
@@ -1540,6 +1540,15 @@
       .menu-foot { padding-top: 10px; font-size: 12.5px; }
     }
     .hdr-on .cur-ring { opacity: 0; }   /* ikon kursor tidak menutupi tombol menu dan bahasa */
+
+    /* ---------- 7) FILM DI HP: diputar otomatis, tanpa tombol di tengah ----------
+       Seluruh video tetap bisa diketuk untuk membuka layar penuh. Ikon putar hanya muncul
+       kalau HP menolak putar otomatis (mode hemat daya / hemat data), supaya kotaknya tidak tampak kosong. */
+    @media (max-width: 767px) {
+      .im-box:not(.diam) .im-play { display: none; }
+      .im-box.diam .im-play { animation: imPlayIn .35s ease both; }
+    }
+    @keyframes imPlayIn { from { opacity: 0; } }
 
     /* ---------- gerakan dikurangi: semuanya tampil diam ---------- */
     @media (prefers-reduced-motion: reduce) {
@@ -2921,6 +2930,25 @@
       if (fine) addEventListener("pointermove", function (e) { q.tx = e.clientX / innerWidth * 2 - 1; q.ty = e.clientY / innerHeight * 2 - 1; if (!sraf && scrollY < innerHeight) sraf = requestAnimationFrame(stick); }, { passive: true });
       addEventListener("scroll", function () { if (!sraf && scrollY < innerHeight * 1.5) sraf = requestAnimationFrame(stick); }, { passive: true });
     }
+
+    /* ---------- FILM: tanpa tombol di tengah ---------- */
+    var film = $("#imBox"), fv = film && $("video", film), ft = 0;
+    if (fv && W.IntersectionObserver) {
+      fv.addEventListener("play", function () { film.classList.remove("diam"); });
+      new IntersectionObserver(function (es) {   /* sudah terlihat tapi tetap diam = putar otomatis ditolak HP */
+        clearTimeout(ft); if (es[0].isIntersecting) ft = setTimeout(function () { if (fv.paused) film.classList.add("diam"); }, 1200);
+      }, { threshold: .5 }).observe(film);
+    }
+    /* setelah pemutar layar penuh ditutup, video yang terlihat lanjut berputar (iPhone menjedanya saat video lain dibuka) */
+    var hemat = !!(navigator.connection && navigator.connection.saveData), dlg = $("#demo");
+    if (dlg && !reduce && !hemat) dlg.addEventListener("close", function () {
+      setTimeout(function () {
+        $$("video[data-src]").forEach(function (v) {
+          var r = v.getBoundingClientRect(); if (!v.paused || !v.getAttribute("src") || v.dataset.stack === "1" || !r.height || r.bottom < r.height * .25 || r.top > innerHeight - r.height * .25) return;
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        });
+      }, 250);
+    });
 
     /* ---------- 4) PENUTUP + LAUTAN HP ---------- */
     var sky = $(".sky");
